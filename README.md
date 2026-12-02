@@ -1,3 +1,5 @@
+![Clockwise circulation developing from rest in a lid-driven cavity at Re = 10.](figures/lid-driven-cavity-re10.gif)
+
 # Simulating flow in a lid-driven cavity
 
 How much can a flow change if a sensor near the center gives almost the same final reading? In three simulations of a square cavity with a moving lid, fluid near the center settled at about **one-fifth of the lid speed** in the opposite direction. Yet the highest-Reynolds-number case took **12.5 times as long to settle at that point** as the lowest, and its main vortex formed deeper in the cavity.
