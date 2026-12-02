@@ -1,10 +1,14 @@
-![Clockwise circulation developing from rest in a lid-driven cavity at Re = 10.](figures/lid-driven-cavity-re10.gif)
-
 # Simulating flow in a lid-driven cavity
 
 How much can a flow change if a sensor near the center gives almost the same final reading? In three simulations of a square cavity with a moving lid, fluid near the center settled at about **one-fifth of the lid speed** in the opposite direction. Yet the highest-Reynolds-number case took **12.5 times as long to settle at that point** as the lowest, and its main vortex formed deeper in the cavity.
 
-A lid-driven cavity is a square box of fluid whose top wall slides to one side. Viscosity makes the fluid next to the lid move with it. When the lid moves right, fluid descends along the right wall and returns to the left through the interior, forming a clockwise loop. Each curve below follows the flow direction. The gold dot marks the center of the main vortex.
+A lid-driven cavity is a square box of fluid whose top wall slides to one side. Viscosity makes the fluid next to the lid move with it. When the lid moves right, fluid descends along the right wall and returns to the left through the interior, forming a clockwise loop.
+
+<p align="center">
+  <img src="figures/lid-driven-cavity-re10.gif" width="680" alt="At Re = 10, a rightward-moving lid sets the fluid into clockwise circulation. White tracers follow the flow.">
+</p>
+
+The three maps below compare the final flow patterns. Each curve follows the flow direction, and the gold dot marks the center of the main vortex.
 
 ![Streamlines for Reynolds numbers 10, 100, and 200. The main vortex rotates clockwise in each case, and its center moves deeper into the cavity.](figures/cavity-flow.png)
 
@@ -12,7 +16,7 @@ A lid-driven cavity is a square box of fluid whose top wall slides to one side. 
 
 I built a finite-difference solver in Python and simulated **nine configurations** on a $41\times41$ grid. I varied the Reynolds number (10, 100, and 200) and the motion of the bottom wall (fixed, moving with the lid, or moving against it). Each run started from rest and produced **20,000 snapshots** at a dimensionless time step of 0.001. The Reynolds number measures the relative importance of inertia and viscosity. With the cavity size and lid speed fixed, increasing it means viscosity spreads momentum through the fluid more slowly.
 
-I used NumPy to store the evolving flow fields, Numba to compile the solver loops, and Matplotlib to compare velocity, vorticity, streamfunction, and reconstructed pressure. The original notebook tracked velocity over time and plotted the flow for each wall configuration. The settling times and vortex coordinates below come from follow-up measurements using the same numerical updates and parameters.
+I used NumPy to store the evolving flow fields, Numba to compile the solver loops, and Matplotlib to compare velocity, vorticity, streamfunction, and reconstructed pressure. The original notebook tracked velocity over time and plotted the flow for each wall configuration. The settling times and vortex coordinates below come from follow-up measurements using the same numerical updates and parameters. All three final probe velocities match the values saved in the notebook. [Open the original notebook and saved plots](./Lid-Driven-Cavity.ipynb)
 
 ## How long did the flow take to settle?
 
