@@ -10,7 +10,7 @@ A lid-driven cavity is a square box of fluid whose top wall slides to one side. 
 
 I built a finite-difference solver in Python and simulated **nine configurations** on a $41\times41$ grid. I varied the Reynolds number (10, 100, and 200) and the motion of the bottom wall (fixed, moving with the lid, or moving against it). Each run started from rest and produced **20,000 snapshots** at a dimensionless time step of 0.001. The Reynolds number measures the relative importance of inertia and viscosity. With the cavity size and lid speed fixed, increasing it means viscosity spreads momentum through the fluid more slowly.
 
-I used NumPy to store the evolving flow fields, Numba to compile the solver loops, and Matplotlib to compare velocity, vorticity, streamfunction, and reconstructed pressure. The original notebook tracked velocity over time and plotted the flow for each wall configuration. The settling times and vortex coordinates below come from follow-up measurements using the same numerical updates and parameters. All three final probe velocities match the values saved in the notebook. [Open the original notebook and saved plots](./Lid-Driven-Cavity.ipynb)
+I used NumPy to store the evolving flow fields, Numba to compile the solver loops, and Matplotlib to compare velocity, vorticity, streamfunction, and reconstructed pressure. The original notebook tracked velocity over time and plotted the flow for each wall configuration. The settling times and vortex coordinates below come from follow-up measurements using the same numerical updates and parameters.
 
 ## How long did the flow take to settle?
 
