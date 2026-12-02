@@ -1,8 +1,9 @@
 # Simulating flow in a lid-driven cavity
+How much can a flow change if a sensor near the center gives almost the same final reading? In three simulations of a square cavity with a moving lid, fluid near the center settled at about **one-fifth of the lid speed** in the opposite direction.
 
-How much can a flow change if a sensor near the center gives almost the same final reading? In three simulations of a square cavity with a moving lid, fluid near the center settled at about **one-fifth of the lid speed** in the opposite direction. Yet the highest-Reynolds-number case took **12.5 times as long to settle at that point** as the lowest, and its main vortex formed deeper in the cavity.
+A lid-driven cavity is a square box of fluid whose top wall slides to one side. As the lid moves right, it drags the fluid beneath it along. The fluid turns downward at the right wall and returns to the left through the interior, forming a clockwise loop.
 
-A lid-driven cavity is a square box of fluid whose top wall slides to one side. Viscosity makes the fluid next to the lid move with it. When the lid moves right, fluid descends along the right wall and returns to the left through the interior, forming a clockwise loop.
+What changes across the three simulations is the **Reynolds number**, which compares the fluid’s tendency to keep moving (inertia) with the friction between neighboring layers (viscosity). With the cavity size and lid speed held fixed, a higher Reynolds number means less viscous resistance. At Re = 200, the flow took **12.5 times as long to settle near the sensor** as it did at Re = 10, and the center of the main vortex shifted deeper into the cavity.
 
 <p align="center">
   <img src="figures/lid-driven-cavity-re10.gif" width="680" alt="At Re = 10, a rightward-moving lid sets the fluid into clockwise circulation. White tracers follow the flow.">
