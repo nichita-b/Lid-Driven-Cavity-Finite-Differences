@@ -17,21 +17,21 @@ The three maps below compare the final flow patterns. Each curve follows the flo
 
 I built a finite-difference solver in Python and simulated **nine configurations** on a $41\times41$ grid. I varied the Reynolds number (10, 100, and 200) and the motion of the bottom wall (fixed, moving with the lid, or moving against it). Each run started from rest and produced **20,000 snapshots** at a dimensionless time step of 0.001. The Reynolds number measures the relative importance of inertia and viscosity. With the cavity size and lid speed fixed, increasing it means viscosity spreads momentum through the fluid more slowly.
 
-I used NumPy to store the evolving flow fields, Numba to compile the solver loops, and Matplotlib to compare velocity, vorticity, streamfunction, and reconstructed pressure. The original notebook tracked velocity over time and plotted the flow for each wall configuration. The settling times and vortex coordinates below come from follow-up measurements using the same numerical updates and parameters. All three final probe velocities match the values saved in the notebook. [Open the original notebook and saved plots](./Lid-Driven-Cavity.ipynb)
+I used NumPy to store the evolving flow fields, Numba to compile the solver loops, and Matplotlib to compare velocity, vorticity, streamfunction, and reconstructed pressure. The notebook tracks velocity over time and plotts the flow for each wall configuration. 
 
 ## How long did the flow take to settle?
 
-With only the lid moving, I tracked horizontal velocity at $(x/L,y/L)=(0.475,0.475)$, just below and to the left of the center. A negative reading means fluid is moving left. One unit of time is the time the lid takes to travel one cavity width. The settling time is the first point after which every remaining reading stays within 1% of the final value.
+With only the lid moving, I tracked horizontal velocity at $(x/L,y/L)=(0.475,0.475)$, at the central discretized location. A negative reading means fluid is moving left. One unit of time is the time the lid takes to travel one cavity width. The settling time is the first point after which every remaining reading stays within 1% of the final value.
 
 | Reynolds number | Final horizontal velocity (fraction of lid speed) | Local settling time (lid-travel times) | Main vortex center $(x/L,y/L)$ |
-| ---: | ---: | ---: | :--- |
+| :--- | :--- | :--- | :--- |
 | 10 | −0.19836 | 0.607 | (0.525, 0.775) |
 | 100 | −0.19793 | 7.161 | (0.625, 0.750) |
 | 200 | −0.20730 | 7.595 | (0.600, 0.675) |
 
 ![Near-center horizontal velocity over time. Markers show when each reading first stays within 1% of its final value.](figures/velocity-history.png)
 
-**The closest final readings came from two very different histories.** At Re = 10 and 100, the final velocities differ by less than 0.0005 times the lid speed, yet the Re = 100 probe takes almost 12 times as long to settle. The maps reveal a difference the final readings miss. Between those two cases, the vortex center moves to the right by a tenth of the cavity width.
+**The closest final readings came from two very different evolutions.** At Re = 10 and 100, the final velocities differ by less than 0.0005 times the lid speed, yet the Re = 100 probe takes almost 12 times as long to settle. The maps reveal a difference the final readings miss. Between those two cases, the vortex center moves to the right by a tenth of the cavity width.
 
 ## Where does the fluid spin most strongly?
 
@@ -39,7 +39,7 @@ Imagine placing a tiny paddle wheel in the flow. Its direction and rate of spin 
 
 ![Vorticity and streamlines on a shared scale. Clockwise rotation appears in blue beneath the lid, and counterclockwise rotation appears in rust along the sidewalls.](figures/cavity-vorticity.png)
 
-**The large clockwise loop contains regions of opposite vorticity.** Just beneath the lid, the rightward velocity changes sharply with depth, producing the blue band of clockwise rotation. Near the upper right wall, descending fluid slows to the wall’s zero velocity, producing the rust-colored band of counterclockwise rotation. All three panels use the same scale, with colors saturated beyond $\pm 8U/L$ to keep the weaker interior rotation visible.
+**The large clockwise loop contains regions of opposite vorticity.** Just beneath the lid, the rightward velocity changes sharply with depth, producing the blue band of clockwise rotation. Near the upper right wall, descending fluid slows to the wall’s zero velocity, producing the rust-colored band of counterclockwise rotation. All three panels use the same scale.
 
 ## What changes when the bottom wall moves?
 
@@ -51,7 +51,7 @@ At Re = 100, I kept the lid moving right and changed only the floor velocity. Th
 
 ## Governing equations and numerical interpretation
 
-The background exercise considers steady **Stokes flow**, where viscosity dominates and inertia can be neglected. My solver retains inertia and follows the fluid from rest. For an incompressible fluid, the dimensionless Navier–Stokes equations are
+We consider steady **Stokes flow**, where viscosity dominates and inertia can be neglected. My solver retains inertia and follows the fluid from rest. For an incompressible fluid, the dimensionless Navier–Stokes equations are
 
 $$
 \partial_t\mathbf{u}+(\mathbf{u}\cdot\nabla)\mathbf{u}
@@ -65,7 +65,9 @@ Here $U$ is the lid speed, $L$ the cavity width, $\nu$ the kinematic viscosity, 
 $$
 \nabla^2\psi=-\omega,
 \qquad
-\partial_t\omega+u\,\partial_x\omega+v\,\partial_y\omega
+\partial_t\omega+u\,\partial_x\omega+v\,
+\qquad
+\partial_y\omega
 =\frac{1}{\mathrm{Re}}\nabla^2\omega,
 \qquad
 \omega=\partial_x v-\partial_y u.
