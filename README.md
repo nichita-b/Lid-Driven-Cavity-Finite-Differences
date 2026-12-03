@@ -65,7 +65,9 @@ Here $U$ is the lid speed, $L$ the cavity width, $\nu$ the kinematic viscosity, 
 $$
 \nabla^2\psi=-\omega,
 \qquad
-\partial_t\omega+u\,\partial_x\omega+v\,\partial_y\omega
+\partial_t\omega+u\,\partial_x\omega+v\,
+\qquad
+\partial_y\omega
 =\frac{1}{\mathrm{Re}}\nabla^2\omega,
 \qquad
 \omega=\partial_x v-\partial_y u.
