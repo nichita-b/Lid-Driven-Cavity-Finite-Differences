@@ -39,7 +39,7 @@ Imagine placing a tiny paddle wheel in the flow. Its direction and rate of spin 
 
 ![Vorticity and streamlines on a shared scale. Clockwise rotation appears in blue beneath the lid, and counterclockwise rotation appears in rust along the sidewalls.](figures/cavity-vorticity.png)
 
-**The large clockwise loop contains regions of opposite vorticity.** Just beneath the lid, the rightward velocity changes sharply with depth, producing the blue band of clockwise rotation. Near the upper right wall, descending fluid slows to the wall’s zero velocity, producing the rust-colored band of counterclockwise rotation. All three panels use the same scale, with colors saturated beyond $\pm 8U/L$ to keep the weaker interior rotation visible.
+**The large clockwise loop contains regions of opposite vorticity.** Just beneath the lid, the rightward velocity changes sharply with depth, producing the blue band of clockwise rotation. Near the upper right wall, descending fluid slows to the wall’s zero velocity, producing the rust-colored band of counterclockwise rotation. All three panels use the same scale.
 
 ## What changes when the bottom wall moves?
 
@@ -51,7 +51,7 @@ At Re = 100, I kept the lid moving right and changed only the floor velocity. Th
 
 ## Governing equations and numerical interpretation
 
-The background exercise considers steady **Stokes flow**, where viscosity dominates and inertia can be neglected. My solver retains inertia and follows the fluid from rest. For an incompressible fluid, the dimensionless Navier–Stokes equations are
+We consider steady **Stokes flow**, where viscosity dominates and inertia can be neglected. My solver retains inertia and follows the fluid from rest. For an incompressible fluid, the dimensionless Navier–Stokes equations are
 
 $$
 \partial_t\mathbf{u}+(\mathbf{u}\cdot\nabla)\mathbf{u}
