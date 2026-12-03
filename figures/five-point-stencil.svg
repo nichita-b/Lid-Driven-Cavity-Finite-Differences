@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="414" viewBox="0 0 880 414" role="img" aria-labelledby="title desc">
+<title id="title">Five-point stencil on the cavity grid</title>
+<desc id="desc">Four curved Bézier links join the central grid point C at (i,j), weighted minus four, to its east, west, north, and south neighbors, each weighted plus one. Opposite pairs give centered first derivatives.</desc>
+<rect width="880" height="414" fill="#FCFBFF"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#20223D">
+<text x="34" y="45" font-size="26" font-weight="700">Five-point stencil on the cavity grid</text>
+<path d="M 34 64 H 846" stroke="#DCD9EC"/>
+<circle cx="102" cy="109" r="2" fill="#D6D2E4"/>
+<circle cx="102" cy="345" r="2" fill="#D6D2E4"/>
+<circle cx="338" cy="109" r="2" fill="#D6D2E4"/>
+<circle cx="338" cy="345" r="2" fill="#D6D2E4"/>
+<g fill="none" stroke="#8A75CA" stroke-width="3.1" stroke-linecap="round">
+<path d="M220 227 C184 207 138 246 102 227"/>
+<path d="M220 227 C256 247 302 208 338 227"/>
+<path d="M220 227 C240 191 201 145 220 109"/>
+<path d="M220 227 C200 263 239 309 220 345"/>
+</g>
+<circle cx="102" cy="227" r="20" fill="#ECE9FA" stroke="#A598D7" stroke-width="1.5"/><text x="102" y="234" text-anchor="middle" font-size="21" font-weight="700" fill="#4F29AC">+1</text>
+<circle cx="338" cy="227" r="20" fill="#ECE9FA" stroke="#A598D7" stroke-width="1.5"/><text x="338" y="234" text-anchor="middle" font-size="21" font-weight="700" fill="#4F29AC">+1</text>
+<circle cx="220" cy="109" r="20" fill="#ECE9FA" stroke="#A598D7" stroke-width="1.5"/><text x="220" y="116" text-anchor="middle" font-size="21" font-weight="700" fill="#4F29AC">+1</text>
+<circle cx="220" cy="345" r="20" fill="#ECE9FA" stroke="#A598D7" stroke-width="1.5"/><text x="220" y="352" text-anchor="middle" font-size="21" font-weight="700" fill="#4F29AC">+1</text>
+<circle cx="220" cy="227" r="24" fill="#4F29AC" stroke="#4F29AC" stroke-width="1.5"/><text x="220" y="234" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFFFF">−4</text>
+<text x="102" y="270" font-size="17" text-anchor="middle">W (i−1, j)</text>
+<text x="338" y="270" font-size="17" text-anchor="middle">E (i+1, j)</text>
+<text x="220" y="79" font-size="17" text-anchor="middle">N (i, j+1)</text>
+<text x="220" y="386" font-size="17" text-anchor="middle">S (i, j−1)</text>
+<text x="282" y="196" font-size="17" text-anchor="middle">C (i, j)</text>
+<text x="438" y="112" font-size="20" font-weight="700" fill="#4F29AC">Laplacian weights</text>
+<text x="438" y="148" font-size="17" >Add the four neighbor values, subtract four</text>
+<text x="438" y="173" font-size="17" >times the center value, and divide by h².</text>
+<text x="438" y="229" font-size="20" font-weight="700" fill="#4F29AC">Velocity from opposite neighbors</text>
+<text x="438" y="266" font-size="23" >u ≈ (ψ<tspan dy="4" font-size="13">N</tspan><tspan dy="-4">​</tspan> − ψ<tspan dy="4" font-size="13">S</tspan><tspan dy="-4">​</tspan>) / (2h)</text>
+<text x="438" y="307" font-size="23" >v ≈ −(ψ<tspan dy="4" font-size="13">E</tspan><tspan dy="-4">​</tspan> − ψ<tspan dy="4" font-size="13">W</tspan><tspan dy="-4">​</tspan>) / (2h)</text>
+<text x="438" y="377" font-size="16" fill="#575C74">h = L/40 is one grid spacing.</text>
+</g></svg>
