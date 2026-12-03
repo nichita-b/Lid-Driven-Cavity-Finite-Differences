@@ -73,6 +73,15 @@ $$
 
 The first equation recovers the streamfunction from vorticity. The second describes how the flow carries vorticity and viscosity spreads it. In the steady Stokes limit, it reduces to $\nabla^2\omega=0$, giving $\nabla^4\psi=0$.
 
+On the uniform $41\times41$ grid, I approximate spatial derivatives at each interior point $C=(i,j)$ using the four points one grid spacing $h=L/40$ to its east, west, north, and south. To recover velocity from the streamfunction, I take the north–south difference for $u$ and the negative east–west difference for $v$, dividing each by $2h$ because the two samples lie two grid spacings apart. Adding the centered second differences in $x$ and $y$ gives the **five-point Laplacian** below. I apply it to $f=\psi$ in the streamfunction equation and to $f=\omega$ in the viscous diffusion term. Both the centered first derivatives and the five-point Laplacian are second-order accurate in space at smooth interior points.
+
+$$
+(\nabla_h^2 f)_C
+= \frac{f_E+f_W+f_N+f_S-4f_C}{h^2}.
+$$
+
+![Five-point stencil with curved links from the center to its four axial neighbors. The center has Laplacian weight −4 and each neighbor has weight +1.](figures/five-point-stencil.svg)
+
 I solved the streamfunction equation by successive over-relaxation and advanced vorticity with forward Euler in time and centered differences in space. A constant streamfunction around the walls keeps fluid inside the cavity. The wall-vorticity update imposes each wall’s tangential speed.
 
 The inner solver uses a $10^{-6}$ tolerance on the relative change between successive streamfunction estimates. The 1% threshold in the table measures how one velocity reading settles over physical time. The vortex centers are grid-point estimates, with points spaced $0.025L$ apart. The study used one grid and time step, so the results do not establish the discretization error.
