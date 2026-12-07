@@ -47,7 +47,7 @@ At Re = 100, I kept the lid moving right and changed only the floor velocity. Th
 
 ![At Re = 100, a fixed floor produces one dominant clockwise cell. Moving the floor right produces two stacked cells, while moving it left reinforces a single large clockwise circulation.](figures/moving-walls.png)
 
-**Moving both walls to the right produces two large vortices.** Fluid travels right along the lid and floor, then returns left between the two cells. The upper cell rotates clockwise and the lower one counterclockwise. Moving the floor to the left instead reinforces the return flow along the bottom, producing one dominant vortex centered in the cavity.
+**Moving both walls to the right produces two large vortices.** Fluid travels right along the lid and floor, then returns left between the two cells. The upper cell rotates clockwise and the lower one counterclockwise. **Moving the floor to the left** instead reinforces the return flow along the bottom, producing one dominant vortex centered in the cavity.
 
 | Both walls move right | Lid moves right, floor moves left |
 | :---: | :---: |
