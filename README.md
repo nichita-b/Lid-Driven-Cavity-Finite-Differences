@@ -53,6 +53,8 @@ At Re = 100, I kept the lid moving right and changed only the floor velocity. Th
 | :---: | :---: |
 | ![Two counter-rotating vortices](figures/cavity-same-direction-panel.gif) | ![One dominant clockwise vortex](figures/cavity-opposite-directions-panel.gif) |
 
+*Animation showing the formation of the two vortices or the one dominant vortex in the cases of the moving floor. The left figure represents the right-moving floor while the other represents the left-moving case.*
+
 ## Governing equations and numerical interpretation
 
 We consider steady **Stokes flow**, where viscosity dominates and inertia can be neglected. My solver retains inertia and follows the fluid from rest. For an incompressible fluid, the dimensionless Navier–Stokes equations are
