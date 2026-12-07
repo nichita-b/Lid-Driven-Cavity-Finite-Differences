@@ -49,6 +49,10 @@ At Re = 100, I kept the lid moving right and changed only the floor velocity. Th
 
 **Moving both walls to the right produces two large vortices.** Fluid travels right along the lid and floor, then returns left between the two cells. The upper cell rotates clockwise and the lower one counterclockwise. Moving the floor to the left instead reinforces the return flow along the bottom, producing one dominant vortex centered in the cavity.
 
+| Both walls move right | Lid moves right, floor moves left |
+| :---: | :---: |
+| ![Two counter-rotating vortices](figures/cavity-same-direction-panel.gif) | ![One dominant clockwise vortex](figures/cavity-opposite-directions-panel.gif) |
+
 ## Governing equations and numerical interpretation
 
 We consider steady **Stokes flow**, where viscosity dominates and inertia can be neglected. My solver retains inertia and follows the fluid from rest. For an incompressible fluid, the dimensionless Navier–Stokes equations are
