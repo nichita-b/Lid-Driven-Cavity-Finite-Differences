@@ -57,7 +57,7 @@ At Re = 100, I kept the lid moving right and changed only the floor velocity. Th
 
 ## Governing equations and numerical interpretation
 
-We consider steady **Stokes flow**, where viscosity dominates and inertia can be neglected. My solver retains inertia and follows the fluid from rest. For an incompressible fluid, the dimensionless Navier–Stokes equations are
+I solve the two-dimensional incompressible Navier–Stokes equations. Steady Stokes flow is the limiting case in which inertia is negligible, where viscosity dominates and inertia can be neglected. My solver retains inertia and follows the fluid from rest. For an incompressible fluid, the dimensionless Navier–Stokes equations are
 
 $$
 \partial_t\mathbf{u}+(\mathbf{u}\cdot\nabla)\mathbf{u}
